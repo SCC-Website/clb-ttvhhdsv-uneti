@@ -1,59 +1,6 @@
 (() => {
   'use strict';
 
-  const tips = [
-    {
-      title: 'Xếp hàng văn minh khi chờ thang máy',
-      description: 'Đứng gọn về một phía, nhường người bên trong ra trước và chờ lượt tiếp theo thay vì chen lấn.',
-      image: 'Image/VHHDMinhKhai.jpg',
-      alt: 'Hoạt động tuyên truyền văn hóa học đường tại Cơ sở Minh Khai'
-    },
-    {
-      title: 'Giữ lớp học sạch sau mỗi buổi học',
-      description: 'Thu gom rác của mình, sắp xếp lại bàn ghế và trả không gian học tập gọn gàng cho lớp tiếp theo.',
-      image: 'Image/VHHDLinhNam.jpg',
-      alt: 'Hoạt động tuyên truyền văn hóa học đường tại Cơ sở Lĩnh Nam'
-    },
-    {
-      title: 'Đeo thẻ sinh viên đúng quy định',
-      description: 'Đeo thẻ ở vị trí dễ nhìn khi đến trường để thể hiện tác phong nghiêm túc và hỗ trợ nhận diện.',
-      image: 'Image/VHHDNinhBinh.jpg',
-      alt: 'Hoạt động tuyên truyền văn hóa học đường tại Cơ sở Ninh Bình'
-    },
-    {
-      title: 'Giữ âm lượng vừa đủ ở hành lang',
-      description: 'Nói chuyện vừa nghe, hạn chế làm ồn gần lớp đang học và khu vực cần yên tĩnh.',
-      image: 'Image/VHHDMinhKhai.jpg',
-      alt: 'Hoạt động tuyên truyền văn hóa học đường tại Cơ sở Minh Khai'
-    }
-  ];
-
-  function isoWeek(date) {
-    const utcDate = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
-    const day = utcDate.getUTCDay() || 7;
-    utcDate.setUTCDate(utcDate.getUTCDate() + 4 - day);
-    const year = utcDate.getUTCFullYear();
-    const yearStart = new Date(Date.UTC(year, 0, 1));
-    const week = Math.ceil((((utcDate - yearStart) / 86400000) + 1) / 7);
-    return { week, year };
-  }
-
-  function renderWeeklyTip() {
-    const heading = document.getElementById('weekly-tip-heading');
-    const description = document.getElementById('weekly-tip-description');
-    const image = document.getElementById('weekly-tip-image');
-    const label = document.getElementById('weekly-tip-label');
-    if (!heading || !description || !image || !label) return;
-
-    const { week, year } = isoWeek(new Date());
-    const tip = tips[(week - 1) % tips.length];
-    heading.textContent = tip.title;
-    description.textContent = tip.description;
-    image.src = tip.image;
-    image.alt = tip.alt;
-    label.textContent = `Tip tuần ${week} · ${year}`;
-  }
-
   function setupChecklist() {
     const checklist = document.getElementById('cultureChecklist');
     const result = document.getElementById('cultureChecklistResult');
@@ -142,7 +89,6 @@
     });
   }
 
-  renderWeeklyTip();
   setupChecklist();
   setupFeedbackForm();
 })();
