@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&family=Lora:wght@400;500;600;700&display=swap');
 :root{--red:#b92720;--red-dark:#85241f;--orange:#ef792c;--gold:#f5b653;--cream:#fff8ed;--paper:#fffdf8;--ink:#382b27;--muted:#907f73;--line:#eadbc8;--green:#547c58;--shadow:0 18px 55px #7d35131a;--sans:'Nunito Sans','Trebuchet MS',sans-serif;--serif:'Lora',Georgia,serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);min-height:100vh}button,input{font:inherit}.paper-grain{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.14'/%3E%3C/svg%3E")}.topbar{height:76px;padding:0 max(5vw,28px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #eddfcd;position:relative;z-index:1}.brand{display:flex;align-items:center;gap:10px;color:var(--red);text-decoration:none}.brand-mark{font-family:var(--serif);font-size:30px;position:relative}.brand-mark span{font:12px var(--sans);position:absolute;right:-8px;top:0;color:var(--orange)}.brand-name{font-size:14px;font-weight:800;letter-spacing:.09em;line-height:1.15}.brand-name small{display:block;font-size:9px;color:var(--muted);font-weight:600;letter-spacing:.14em;margin-top:4px}.top-note,.section-kicker,.sidebar-label,.day-overline,.question-meta,#question-counter,.game-bottom,.score-card>span,.local-badge,.eyebrow{letter-spacing:.13em;font-size:10px;font-weight:700}.top-note{display:flex;align-items:center;gap:8px;color:#987f6c}.live-dot{width:7px;height:7px;border-radius:50%;background:#e07437;box-shadow:0 0 0 4px #e074371c}.sound-toggle{border:1px solid var(--line);background:transparent;border-radius:20px;padding:8px 12px;color:#745c4c;font-size:13px;cursor:pointer}.sound-toggle span{font-size:10px;margin-left:3px}.shell{max-width:1180px;margin:auto;padding:0 35px;position:relative;z-index:1}.screen{display:none}.screen.active{display:block}.home-screen{display:none;grid-template-columns:1.02fr .98fr;column-gap:54px;padding-top:59px}.home-screen.active{display:grid}.hero-copy{padding-top:24px}.eyebrow{color:var(--orange);display:flex;align-items:center;gap:12px}.eyebrow-line{height:1px;width:25px;background:var(--orange)}h1,h2,p{margin-top:0}.hero-copy h1,.result-content h1{font:clamp(48px,6vw,77px)/.99 var(--serif);letter-spacing:-.025em;margin:23px 0 19px;color:var(--red-dark)}h1 em{color:var(--orange);font-weight:400}.hero-intro{max-width:440px;color:#79695e;line-height:1.85;font-size:14px}.hero-stats{display:flex;align-items:center;gap:23px;margin:29px 0 38px}.hero-stats div{display:flex;flex-direction:column;gap:3px}.hero-stats strong{font:26px var(--serif);color:var(--red)}.hero-stats span{font-size:10px;color:#8a786b}.hero-stats i{height:29px;width:1px;background:#e8d8c6}.start-form{max-width:480px}.start-form label{display:block;font-size:11px;font-weight:700;margin-bottom:9px}.name-row{display:flex;gap:9px}.name-row input{min-width:0;flex:1;border:1px solid #e6d6c5;border-radius:8px;background:#fffdf9;padding:14px 15px;color:var(--ink);outline:none;font-size:12px}.name-row input:focus{border-color:var(--orange);box-shadow:0 0 0 3px #ef792c1a}.name-row input::placeholder{color:#ae9b8d}.start-form>small{display:block;color:#a28f80;font-size:9px;margin-top:9px}.primary-btn{border:0;border-radius:8px;padding:13px 17px;background:var(--red);color:#fff8ef;font-weight:700;font-size:11px;cursor:pointer;transition:.2s;white-space:nowrap;box-shadow:0 5px 12px #a9372630}.primary-btn:hover{background:var(--red-dark);transform:translateY(-2px);box-shadow:0 8px 17px #a9372638}.primary-btn span{font-size:16px;margin-left:8px}.hero-art{height:415px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}.sunburst{position:absolute;width:365px;height:365px;border-radius:50%;background:repeating-conic-gradient(#f7bd69 0 1deg,#f9d69e 1deg 12deg);opacity:.38;animation:slowspin 90s linear infinite}.sunburst:after{content:'';position:absolute;inset:36px;border-radius:50%;background:var(--cream)}.diary-book{position:relative;width:245px;height:320px;border-radius:8px 15px 15px 8px;background:linear-gradient(120deg,#a92d25,#c7442b 62%,#a42a21);box-shadow:14px 17px 0 #752b20,19px 23px 28px #7137223b;color:#fff3de;padding:30px 26px 20px 39px;transform:rotate(-6deg);z-index:1}.book-spine{position:absolute;left:20px;top:0;height:100%;width:3px;background:#e57d49;opacity:.65}.book-stamp{font-weight:800;letter-spacing:.13em;font-size:16px;border-bottom:1px solid #f7c28677;padding-bottom:9px}.book-stamp span{font-size:8px;letter-spacing:.2em}.book-title{font:31px/.99 var(--serif);margin-top:38px;letter-spacing:.01em}.book-title em{color:#ffbe73;font-size:39px}.book-date{border-top:1px solid #f7c28677;margin-top:28px;padding-top:12px;font-size:9px;letter-spacing:.06em}.book-date span{float:right;color:#ffc56f}.book-flower{position:absolute;right:22px;bottom:51px;color:#ffc86c;font-size:34px}.art-caption{position:absolute;right:7px;top:64px;z-index:2;font-size:9px;line-height:1.8;letter-spacing:.15em;color:#876e59}.art-caption b{color:var(--red)}.spark{position:absolute;color:var(--orange);font-size:30px;z-index:2}.spark-a{left:12%;top:85px}.spark-b{right:12%;bottom:73px;color:#c84b2f;font-size:22px}.floating-note{position:absolute;z-index:2;right:0;bottom:42px;background:#fffdf8;padding:12px 16px;box-shadow:0 8px 24px #693b211c;transform:rotate(4deg);font:14px/1.35 var(--serif);color:#9e4030}.floating-note span{color:var(--orange);font:19px var(--sans);margin-left:8px}.home-leaderboard{grid-column:1/-1;border-top:1px solid var(--line);margin-top:14px;padding:27px 0 21px}.leader-heading{display:flex;align-items:end;justify-content:space-between;margin-bottom:14px}.section-kicker{color:#b4835a;font-size:9px}.leader-heading h2,.result-leaderboard h2{font:23px var(--serif);margin:3px 0 0;color:var(--red-dark)}.local-badge{font-size:8px;color:#9a846f;border:1px solid #e6d6c5;border-radius:20px;padding:6px 9px}.leader-list{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.leader-row{display:flex;align-items:center;gap:10px;background:#fffdf8;border:1px solid #efe3d4;border-radius:8px;padding:10px 12px;min-width:0}.leader-rank{font:16px var(--serif);color:#c97b42;width:23px}.leader-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;font-weight:700}.leader-level{font-size:8px;color:#987e68;display:block;margin-top:2px;font-weight:500}.leader-score{font-size:12px;font-weight:800;color:var(--red)}.empty-leader{grid-column:1/-1;padding:12px;color:#a28f80;font-size:11px;border:1px dashed var(--line);border-radius:8px}.home-footer{grid-column:1/-1;border-top:1px solid var(--line);padding:14px 0 20px;display:flex;justify-content:space-between;color:#a08c7c;font-size:9px}.home-footer a{color:#a24d36;text-decoration:none}.home-footer a:hover{text-decoration:underline}
 /* gameplay */
@@ -803,3 +802,111 @@ h1 em{
 body.game-is-active #profile-btn,body.game-is-active #profile-modal{display:none!important}
 .profile-id-actions .secondary-btn{min-height:40px;white-space:nowrap}
 @media(max-width:650px){.profile-id-actions{display:grid;grid-template-columns:1fr;width:100%}}
+
+
+/* =====================================================================
+   SCC Diary · Editorial polish pass
+   Tinh chỉnh cuối: sang, ấm, có chiều sâu nhưng vẫn nhẹ mắt.
+   Chỉ tác động presentation; không thay đổi logic game.
+   ===================================================================== */
+:root{
+  --ink-deep:#351f1c;
+  --paper-white:rgba(255,253,248,.88);
+  --line-soft:rgba(227,195,158,.72);
+  --shadow-soft:0 18px 44px -24px rgba(84,35,20,.32);
+}
+
+::selection{background:#f5b653;color:#5a2218}
+body{color:var(--ink-deep)}
+body::after{
+  content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.34;
+  background:linear-gradient(115deg,transparent 0 48%,rgba(255,255,255,.55) 49%,transparent 51%);
+  background-size:360px 360px;mix-blend-mode:soft-light;
+}
+
+/* Header nhẹ như một trang bìa đang mở */
+.topbar{box-shadow:0 10px 28px -26px rgba(74,28,17,.7)}
+.brand-lockup .brand{transition:transform .25s var(--ease),filter .25s ease}
+.brand-lockup .brand:hover{transform:translateY(-1px) rotate(-1deg);filter:saturate(1.1)}
+.brand-title{letter-spacing:.095em;text-wrap:balance}
+.top-note{box-shadow:inset 0 1px 0 rgba(255,255,255,.75),var(--shadow-soft)}
+.profile-trigger{transition:transform .2s var(--ease),box-shadow .2s,border-color .2s}
+.profile-trigger:hover{transform:translateY(-1px);box-shadow:0 9px 18px -12px rgba(185,39,32,.55)}
+
+/* Hero có nhịp đọc rõ: tiêu đề → số liệu → CTA */
+.home-screen.active{row-gap:18px}
+.hero-copy{position:relative}
+.hero-copy::before{
+  content:'SCC / 07';position:absolute;right:4px;top:-22px;color:rgba(185,39,32,.2);
+  font:700 10px var(--sans);letter-spacing:.22em;transform:rotate(-90deg);transform-origin:right top;
+}
+.hero-copy h1{max-width:620px;text-wrap:balance}
+.hero-intro{max-width:500px;line-height:1.9}
+.hero-stats{box-shadow:inset 0 1px 0 rgba(255,255,255,.9),var(--shadow-soft)}
+.start-form{position:relative}
+.start-form::before{content:'01';position:absolute;right:2px;top:-2px;color:rgba(185,39,32,.17);font:700 12px var(--serif)}
+.name-row input{box-shadow:inset 0 1px 2px rgba(125,53,19,.06),0 9px 22px -18px rgba(125,53,19,.5)}
+.name-row input:hover{border-color:#e8b785}
+
+/* Hero art: cảm giác vật thể có chất liệu */
+.hero-art{isolation:isolate}
+.hero-art::after{
+  content:'';position:absolute;left:50%;bottom:19px;width:280px;height:28px;border-radius:50%;
+  background:rgba(105,43,25,.2);filter:blur(15px);transform:translateX(-50%);z-index:-1;
+}
+.diary-book{will-change:transform}
+.diary-book:hover{--ry:4deg;--rx:-2deg}
+.hero-qr-card{padding:8px;border:1px solid rgba(234,205,170,.85);border-radius:16px;background:rgba(255,253,248,.76);box-shadow:var(--shadow-soft);backdrop-filter:blur(8px)}
+.hero-qr-card img{box-shadow:none}
+.floating-note{box-shadow:0 18px 32px -18px rgba(69,30,18,.42),inset 0 1px 0 rgba(255,255,255,.8)}
+
+/* Các section có đường dẫn thị giác rõ hơn */
+.companion-showcase,.home-leaderboard{position:relative}
+.companion-showcase::before,.home-leaderboard::before{
+  content:'';position:absolute;top:-2px;left:0;width:72px;height:3px;border-radius:4px;background:var(--grad-warm)
+}
+.companion-showcase-heading p{max-width:650px}
+.companion-info-card{backdrop-filter:blur(8px)}
+.companion-info-card:focus-within,.companion-info-card:has(:focus-visible){border-color:var(--orange);box-shadow:0 0 0 4px rgba(239,121,44,.12)}
+.leader-row{backdrop-filter:blur(8px)}
+.empty-leader{background:rgba(255,253,248,.5)}
+
+/* Màn chơi: ưu tiên cảm giác tiến bộ và tập trung */
+.game-screen{min-height:calc(100vh - 76px)}
+.game-topline{border-bottom-color:var(--line-soft)}
+.game-layout{align-items:start}
+.diary-sidebar{box-shadow:inset 0 1px 0 rgba(255,255,255,.8),var(--shadow-soft)}
+.day-nav:hover:not(.current){background:rgba(253,229,203,.5);color:var(--red)}
+.play-column{position:relative}
+.play-column::before{content:'FIELD NOTES';position:absolute;right:0;top:-14px;color:rgba(185,39,32,.18);font:700 9px var(--sans);letter-spacing:.24em}
+.question-card{background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(255,249,239,.94)) padding-box,linear-gradient(135deg,#f2c294,#fff 45%,#e9a05d) border-box;backdrop-filter:blur(10px)}
+.answer-option:focus-visible{outline:3px solid rgba(239,121,44,.32);outline-offset:2px}
+.feedback.show{box-shadow:inset 4px 0 0 #78aa70,var(--shadow-soft)}
+.feedback.show.bad{box-shadow:inset 4px 0 0 #d66b4d,var(--shadow-soft)}
+
+/* Modals như thẻ giấy riêng biệt */
+.companion-panel,.profile-panel{border-color:#e8c69e;background:linear-gradient(145deg,rgba(255,253,248,.97),rgba(255,242,225,.97));box-shadow:0 40px 110px -26px rgba(40,10,5,.68),inset 0 1px 0 rgba(255,255,255,.85)}
+.companion-option,.profile-id-card,.profile-history-entry{box-shadow:0 7px 18px -16px rgba(84,35,20,.55)}
+.companion-option:focus-visible,.profile-close:focus-visible{outline:3px solid rgba(239,121,44,.35);outline-offset:3px}
+
+/* Kết quả: khoảnh khắc khép sổ */
+.result-screen{position:relative}
+.result-screen::before{content:'SCC · CULTURE DIARY';display:block;margin:0 auto 12px;color:rgba(185,39,32,.32);font-size:10px;font-weight:800;letter-spacing:.22em;text-align:center}
+.result-content{box-shadow:inset 0 1px 0 rgba(255,255,255,.85),var(--shadow-lg)}
+.result-actions .primary-btn{min-width:190px}
+.result-days .result-day{border:1px solid rgba(255,255,255,.55)}
+
+@media(max-width:650px){
+  .home-screen.active{row-gap:12px}
+  .hero-copy::before,.start-form::before,.play-column::before{display:none}
+  .hero-intro{line-height:1.75}
+  .hero-art::after{bottom:13px;width:220px}
+  .hero-qr-card{padding:5px;border-radius:12px}
+  .hero-qr-card p{margin-top:5px}
+  .game-screen{min-height:0}
+  .result-screen::before{margin-bottom:8px;font-size:8px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .diary-book,.hero-qr-card,.floating-note,.result-seal{animation:none!important}
+}
