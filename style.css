@@ -1,4 +1,4 @@
-﻿@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Lexend:wght@600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Lexend:wght@600;700;800&display=swap');
 
 /* ==========================================================================
    Modern Design System & Responsive Stylesheet
@@ -831,6 +831,40 @@ header.hero-header::before {
   outline: 3px solid rgba(242, 81, 31, 0.35);
   outline-offset: 3px;
 }
+.news-date-filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: -10px auto 24px;
+}
+
+.news-date-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.news-date-filter select {
+  min-width: 132px;
+  padding: 9px 32px 9px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.news-date-filter select:focus-visible {
+  outline: 3px solid rgba(242, 81, 31, 0.35);
+  outline-offset: 2px;
+  border-color: var(--primary);
+}
 /* --- News Search Bar --- */
 .news-search-wrap {
   max-width: 540px;
@@ -1366,6 +1400,33 @@ h2[data-filter-member-heading] {
   flex: 1;
 }
 
+.event-date {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 7px;
+  margin-bottom: 10px;
+  padding: 6px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-full);
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.event-date .icon-svg {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+  color: var(--primary);
+}
+
+.event-date-value {
+  color: var(--primary-dark);
+  letter-spacing: 0.02em;
+}
 .event-title {
   font-size: 1.05rem;
   font-weight: 700;

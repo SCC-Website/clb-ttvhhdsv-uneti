@@ -1,4 +1,4 @@
-﻿document.addEventListener('contextmenu', event => {
+document.addEventListener('contextmenu', event => {
   if (event.target.closest('img')) {
     event.preventDefault();
   }
@@ -1042,11 +1042,70 @@ function initNewsPagination() {
   const searchStatus = document.getElementById('newsSearchStatus');
   const filterGroup = document.querySelector('[data-filter-chip-group="news"]');
   const filterButtons = filterGroup ? Array.from(filterGroup.querySelectorAll('[data-filter-chip]')) : [];
+  const yearFilter = document.getElementById('newsYearFilter');
+  const monthFilter = document.getElementById('newsMonthFilter');
 
   const ITEMS_PER_PAGE = 9;
   let currentPage = 1;
   let currentFilter = 'all';
   let currentQuery = '';
+  let currentYear = 'all';
+  let currentMonth = 'all';
+
+  function getArticleDate(article) {
+    const rawDate = article.dataset.newsDate || (article.querySelector('.event-date-value') || {}).textContent || '';
+    const isoMatch = rawDate.trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    const match = rawDate.trim().match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+    if (isoMatch) {
+      const year = Number(isoMatch[1]);
+      const month = Number(isoMatch[2]);
+      const day = Number(isoMatch[3]);
+      const date = new Date(year, month - 1, day);
+      return Number.isNaN(date.getTime()) ? null : { date, year, month, day };
+    }
+    if (!match) return null;
+    const year = Number(match[3]);
+    const month = Number(match[2]);
+    const day = Number(match[1]);
+    const date = new Date(year, month - 1, day);
+    return Number.isNaN(date.getTime()) ? null : { date, year, month, day };
+  }
+
+  articles.forEach((article, index) => {
+    article.dataset.newsOrder = String(index);
+  });
+  articles.sort((a, b) => {
+    const dateA = getArticleDate(a);
+    const dateB = getArticleDate(b);
+    if (dateA && dateB && dateA.date.getTime() !== dateB.date.getTime()) {
+      return dateB.date.getTime() - dateA.date.getTime();
+    }
+    if (dateA && !dateB) return -1;
+    if (!dateA && dateB) return 1;
+    return Number(a.dataset.newsOrder) - Number(b.dataset.newsOrder);
+  });
+  articles.forEach(article => newsGrid.appendChild(article));
+
+  function populateDateFilters() {
+    if (yearFilter) {
+      const years = [...new Set(articles.map(getArticleDate).filter(Boolean).map(item => item.year))].sort((a, b) => b - a);
+      years.forEach(year => {
+        const option = document.createElement('option');
+        option.value = String(year);
+        option.textContent = String(year);
+        yearFilter.appendChild(option);
+      });
+    }
+    if (monthFilter) {
+      for (let month = 1; month <= 12; month += 1) {
+        const option = document.createElement('option');
+        option.value = String(month);
+        option.textContent = 'Tháng ' + month;
+        monthFilter.appendChild(option);
+      }
+    }
+  }
+  populateDateFilters();
 
   function normalizeText(str) {
     return str
@@ -1071,6 +1130,10 @@ function initNewsPagination() {
     return articles.filter(article => {
       const matchFilter = currentFilter === 'all' || article.dataset.filterNewsItem === currentFilter;
       if (!matchFilter) return false;
+      const articleDate = getArticleDate(article);
+      const matchYear = currentYear === 'all' || (articleDate && articleDate.year === Number(currentYear));
+      const matchMonth = currentMonth === 'all' || (articleDate && articleDate.month === Number(currentMonth));
+      if (!matchYear || !matchMonth) return false;
       if (!normQuery) return true;
       return normalizeText(getArticleText(article)).includes(normQuery);
     });
@@ -1231,6 +1294,20 @@ function initNewsPagination() {
     });
   }
 
+  if (yearFilter) {
+    yearFilter.addEventListener('change', () => {
+      currentYear = yearFilter.value;
+      goToPage(1, false);
+    });
+  }
+
+  if (monthFilter) {
+    monthFilter.addEventListener('change', () => {
+      currentMonth = monthFilter.value;
+      goToPage(1, false);
+    });
+  }
+
   updatePagination();
 }
 
@@ -1276,4 +1353,3 @@ function bindProfileLinkButtons() {
 }
 
 bindProfileLinkButtons();
-
