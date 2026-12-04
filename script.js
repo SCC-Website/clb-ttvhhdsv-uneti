@@ -786,7 +786,6 @@ function initEventTitleTooltips() {
   }
 
   titles.forEach(title => {
-    title.setAttribute('title', title.textContent.trim());
     title.addEventListener('mouseenter', () => showTooltip(title));
     title.addEventListener('mouseleave', removeTooltip);
     title.addEventListener('focus', () => showTooltip(title));
