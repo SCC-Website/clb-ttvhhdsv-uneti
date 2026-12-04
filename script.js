@@ -558,30 +558,116 @@ function initGalleryLightbox() {
     return;
   }
 
-  const items = Array.from(gallery.querySelectorAll('.gallery-item'));
+  const items = Array.from(gallery.querySelectorAll('.gallery-item'))
+    .filter(item => item.querySelector('img'));
   const lightboxImage = document.getElementById('lightboxImage');
   const lightboxCaption = document.getElementById('lightboxCaption');
   const lightboxCounter = document.getElementById('lightboxCounter');
   const closeBtn = document.getElementById('lightboxClose');
   const prevBtn = document.getElementById('lightboxPrev');
   const nextBtn = document.getElementById('lightboxNext');
+  if (!items.length || !lightboxImage || !lightboxCaption || !lightboxCounter || !closeBtn || !prevBtn || !nextBtn) {
+    return;
+  }
+
+  items.forEach(item => {
+    const image = item.querySelector('img');
+    if (!image) return;
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    image.fetchPriority = 'low';
+  });
 
   let currentIndex = 0;
   let lastFocusedElement = null;
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let isTouchMoving = false;
 
-  function renderSlide(index) {
-    const item = items[index];
+  const thumbnailRail = document.createElement('div');
+  thumbnailRail.className = 'lightbox-thumbnails';
+  thumbnailRail.setAttribute('aria-label', 'Chọn ảnh trong thư viện');
+  items.forEach((item, index) => {
+    const sourceImage = item.querySelector('img');
+    const thumbnail = document.createElement('button');
+    thumbnail.type = 'button';
+    thumbnail.className = 'lightbox-thumbnail';
+    thumbnail.setAttribute('aria-label', `Xem ảnh ${index + 1}`);
+    thumbnail.dataset.galleryIndex = String(index);
+    thumbnail.innerHTML = '<img alt="" loading="lazy" decoding="async">';
+    thumbnail.querySelector('img').dataset.src = sourceImage.currentSrc || sourceImage.src;
+    thumbnail.addEventListener('click', () => renderSlide(index, 'direct'));
+    thumbnailRail.appendChild(thumbnail);
+  });
+  const lightboxContent = lightbox.querySelector('.lightbox-content');
+  if (lightboxContent) {
+    lightboxContent.insertBefore(thumbnailRail, lightboxContent.firstChild);
+  }
+
+  const thumbnailObserver = 'IntersectionObserver' in window
+    ? new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const image = entry.target.querySelector('img[data-src]');
+        if (!image) return;
+        image.src = image.dataset.src;
+        image.removeAttribute('data-src');
+        thumbnailObserver.unobserve(entry.target);
+      });
+    }, { root: thumbnailRail, rootMargin: '80px' })
+    : null;
+
+  thumbnailRail.querySelectorAll('.lightbox-thumbnail').forEach(thumbnail => {
+    if (thumbnailObserver) thumbnailObserver.observe(thumbnail);
+  });
+
+  function loadNearbyThumbnails(index) {
+    [-2, -1, 0, 1, 2].forEach(offset => {
+      const thumbnail = thumbnailRail.querySelector(`[data-gallery-index="${(index + offset + items.length) % items.length}"]`);
+      const image = thumbnail && thumbnail.querySelector('img[data-src]');
+      if (!image) return;
+      image.src = image.dataset.src;
+      image.removeAttribute('data-src');
+      if (thumbnailObserver) thumbnailObserver.unobserve(thumbnail);
+    });
+  }
+
+  function renderSlide(index, transition = 'direct') {
+    const nextIndex = (index + items.length) % items.length;
+    const direction = transition === 'next' || transition === 'prev' ? transition : 'direct';
+    currentIndex = nextIndex;
+    const item = items[nextIndex];
     const img = item.querySelector('img');
-    lightboxImage.src = img.src;
-    lightboxImage.alt = img.alt || '';
+    const content = lightbox.querySelector('.lightbox-content');
+    loadNearbyThumbnails(nextIndex);
+    lightboxImage.loading = 'eager';
+    lightboxImage.decoding = 'async';
+    lightboxImage.fetchPriority = 'high';
+    if (content && transition !== 'direct') {
+      content.classList.remove('is-switching', 'is-switching-next', 'is-switching-prev');
+      content.classList.add('is-switching', `is-switching-${direction}`);
+      window.requestAnimationFrame(() => {
+        lightboxImage.src = img.src;
+        lightboxImage.alt = img.alt || '';
+        content.classList.remove('is-switching', 'is-switching-next', 'is-switching-prev');
+      });
+    } else {
+      lightboxImage.src = img.src;
+      lightboxImage.alt = img.alt || '';
+    }
     lightboxCaption.textContent = item.dataset.caption || img.alt || '';
-    lightboxCounter.textContent = (index + 1) + ' / ' + items.length;
+    lightboxCounter.textContent = (nextIndex + 1) + ' / ' + items.length;
+    thumbnailRail.querySelectorAll('.lightbox-thumbnail').forEach((thumbnail, thumbnailIndex) => {
+      const isActive = thumbnailIndex === nextIndex;
+      thumbnail.classList.toggle('is-active', isActive);
+      thumbnail.setAttribute('aria-current', isActive ? 'true' : 'false');
+    });
   }
 
   function openLightbox(index) {
     currentIndex = index;
     lastFocusedElement = document.activeElement;
-    renderSlide(currentIndex);
+    renderSlide(currentIndex, 'direct');
     lightbox.classList.add('is-open');
     lightbox.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -599,13 +685,11 @@ function initGalleryLightbox() {
   }
 
   function showNext() {
-    currentIndex = (currentIndex + 1) % items.length;
-    renderSlide(currentIndex);
+    renderSlide(currentIndex + 1, 'next');
   }
 
   function showPrev() {
-    currentIndex = (currentIndex - 1 + items.length) % items.length;
-    renderSlide(currentIndex);
+    renderSlide(currentIndex - 1, 'prev');
   }
 
   items.forEach((item, index) => {
@@ -622,6 +706,32 @@ function initGalleryLightbox() {
     }
   });
 
+  lightboxImage.addEventListener('touchstart', event => {
+    touchStartX = event.changedTouches[0].screenX;
+    touchStartY = event.changedTouches[0].screenY;
+    isTouchMoving = false;
+  }, { passive: true });
+
+  lightboxImage.addEventListener('touchmove', event => {
+    const touch = event.changedTouches[0];
+    const deltaX = touch.screenX - touchStartX;
+    const deltaY = touch.screenY - touchStartY;
+    if (Math.abs(deltaX) > 12 && Math.abs(deltaX) > Math.abs(deltaY)) {
+      isTouchMoving = true;
+      event.preventDefault();
+    }
+  }, { passive: false });
+
+  lightboxImage.addEventListener('touchend', event => {
+    const touch = event.changedTouches[0];
+    const distanceX = touch.screenX - touchStartX;
+    const distanceY = touch.screenY - touchStartY;
+    if (!isTouchMoving || Math.abs(distanceX) < 52 || Math.abs(distanceX) < Math.abs(distanceY)) return;
+    if (distanceX < 0) showNext();
+    else showPrev();
+    isTouchMoving = false;
+  }, { passive: true });
+
   document.addEventListener('keydown', event => {
     if (!lightbox.classList.contains('is-open')) {
       return;
@@ -637,6 +747,59 @@ function initGalleryLightbox() {
 }
 
 initGalleryLightbox();
+
+function initEventTitleTooltips() {
+  const titles = document.querySelectorAll('.event-title');
+  if (!titles.length) return;
+
+  let tooltip = null;
+  let activeTitle = null;
+
+  function removeTooltip() {
+    if (tooltip) tooltip.remove();
+    tooltip = null;
+    activeTitle = null;
+  }
+
+  function showTooltip(title) {
+    const text = title.textContent.trim();
+    if (!text) return;
+    removeTooltip();
+    tooltip = document.createElement('div');
+    tooltip.className = 'event-title-tooltip';
+    tooltip.setAttribute('role', 'tooltip');
+    tooltip.textContent = text;
+    document.body.appendChild(tooltip);
+    activeTitle = title;
+
+    const rect = title.getBoundingClientRect();
+    const tooltipRect = tooltip.getBoundingClientRect();
+    const left = Math.min(
+      Math.max(12, rect.left + (rect.width - tooltipRect.width) / 2),
+      window.innerWidth - tooltipRect.width - 12
+    );
+    const top = rect.bottom + 10 + tooltipRect.height <= window.innerHeight
+      ? rect.bottom + 10
+      : rect.top - tooltipRect.height - 10;
+    tooltip.style.left = `${left}px`;
+    tooltip.style.top = `${Math.max(12, top)}px`;
+  }
+
+  titles.forEach(title => {
+    title.setAttribute('title', title.textContent.trim());
+    title.addEventListener('mouseenter', () => showTooltip(title));
+    title.addEventListener('mouseleave', removeTooltip);
+    title.addEventListener('focus', () => showTooltip(title));
+    title.addEventListener('blur', removeTooltip);
+  });
+
+  window.addEventListener('scroll', removeTooltip, { passive: true });
+  window.addEventListener('resize', () => {
+    if (activeTitle) showTooltip(activeTitle);
+  });
+}
+
+initEventTitleTooltips();
 
 function initCountdowns() {
   const singleContainers = document.querySelectorAll('[data-countdown-deadline]');
