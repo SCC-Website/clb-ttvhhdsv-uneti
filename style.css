@@ -5976,3 +5976,19 @@ footer#sharedFooter a:focus-visible {
   text-decoration-color: var(--secondary);
   text-underline-offset: 3px;
 }
+
+/* --- Theme-aware culture quote --- */
+.culture-quote {
+  color: var(--primary-dark);
+  background: linear-gradient(135deg, var(--primary-light) 0%, #ffffff 100%);
+  border: 1px solid var(--border-accent);
+  box-shadow: 0 12px 28px var(--theme-active-shadow);
+}
+
+.culture-quote span {
+  color: var(--primary);
+}
+
+.culture-quote p {
+  color: var(--primary-dark);
+}
