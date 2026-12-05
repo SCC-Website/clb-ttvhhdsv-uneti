@@ -465,6 +465,7 @@ a:hover {
   max-width: 600px;
   width: 100%;
   height: auto;
+  aspect-ratio: 4000 / 1067;
   object-fit: contain;
 }
 
@@ -6007,4 +6008,86 @@ footer#sharedFooter a:focus-visible {
 
 .pagination-btn:focus-visible {
   outline-color: var(--border-accent);
+}
+
+/* --- Final theme consistency pass: controls, effects and nested scrollbars --- */
+.recognition-table-wrapper::-webkit-scrollbar-track {
+  background: var(--primary-light);
+}
+
+.recognition-table-wrapper::-webkit-scrollbar-thumb {
+  background: var(--primary-gradient);
+  border-color: var(--primary-light);
+}
+
+.main-nav .menu li a[aria-current="page"] {
+  box-shadow: 0 6px 16px var(--theme-active-shadow);
+}
+
+.marquee-badge {
+  box-shadow: 0 2px 8px var(--theme-active-shadow);
+}
+
+.filter-chip:hover,
+.filter-chip.is-active {
+  border-color: var(--border-accent);
+}
+
+.filter-chip.is-active {
+  box-shadow: 0 4px 15px var(--theme-active-shadow);
+}
+
+.filter-chip:focus-visible,
+.news-date-filter select:focus-visible {
+  outline-color: var(--border-accent);
+}
+
+.news-search-input:focus {
+  box-shadow: 0 0 0 3px var(--border-accent);
+}
+
+.recognition-detail-toggle:hover,
+.recognition-detail-toggle:focus-visible,
+.avatar-cta-btn:hover,
+.floating-register-btn:hover,
+.contest-btn-results:hover,
+.contest-btn-results.is-active,
+.back-to-top:hover,
+.culture-hero-cta:hover,
+.overview-cta:hover,
+.profile-back-cta:hover {
+  box-shadow: 0 10px 24px var(--theme-active-shadow);
+}
+
+.avatar-cta-btn,
+.floating-register-btn,
+.contest-badge {
+  box-shadow: 0 10px 24px var(--theme-active-shadow);
+}
+
+.contest-btn-results:hover {
+  background: var(--primary-light);
+}
+
+.contest-btn-results.is-active {
+  box-shadow: 0 4px 14px var(--theme-active-shadow);
+}
+
+@keyframes floatPulse {
+  0%, 100% { box-shadow: 0 12px 28px var(--theme-active-shadow); }
+  50% { box-shadow: 0 12px 34px var(--theme-active-shadow); }
+}
+
+.recognition-profile-link:hover,
+.recognition-profile-link:focus-visible,
+.gen5-overlay-actions .hero-cta-btn.primary:hover {
+  box-shadow: 0 10px 24px var(--theme-active-shadow);
+}
+
+.gen5-overlay-actions .hero-cta-btn.primary {
+  box-shadow: 0 10px 24px var(--theme-active-shadow);
+}
+
+.role-avatar-wrapper {
+  box-shadow: 0 0 0 1px var(--border-accent), 0 10px 22px var(--theme-active-shadow);
 }
