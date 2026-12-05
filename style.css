@@ -6091,3 +6091,11 @@ footer#sharedFooter a:focus-visible {
 .role-avatar-wrapper {
   box-shadow: 0 0 0 1px var(--border-accent), 0 10px 22px var(--theme-active-shadow);
 }
+
+footer#sharedFooter .copy-value:hover,
+footer#sharedFooter .copy-value:focus-visible {
+  color: #ffffff;
+  text-decoration: underline;
+  text-decoration-color: var(--secondary);
+  text-underline-offset: 3px;
+}
