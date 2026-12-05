@@ -6099,3 +6099,115 @@ footer#sharedFooter .copy-value:focus-visible {
   text-decoration-color: var(--secondary);
   text-underline-offset: 3px;
 }
+
+/* --- Welcome overlay reopen mail button --- */
+.gen5-overlay-reopen {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 950;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  padding: 0;
+  border: 2px solid rgba(255, 255, 255, .82);
+  border-radius: 50%;
+  color: #ffffff;
+  background: var(--primary-gradient);
+  box-shadow: 0 10px 24px var(--theme-active-shadow);
+  cursor: pointer;
+  transition: transform var(--transition-bounce), box-shadow var(--transition-fast), filter var(--transition-fast);
+}
+
+.gen5-overlay-reopen .icon-svg {
+  width: 23px;
+  height: 23px;
+}
+
+.gen5-overlay-reopen:hover,
+.gen5-overlay-reopen:focus-visible {
+  transform: translateY(-4px) scale(1.06);
+  box-shadow: 0 14px 32px var(--theme-active-shadow);
+  filter: brightness(1.08);
+}
+
+.gen5-overlay-reopen:focus-visible {
+  outline: 3px solid var(--border-accent);
+  outline-offset: 4px;
+}
+
+@media (max-width: 640px) {
+  .gen5-overlay-reopen {
+    right: 16px;
+    bottom: 16px;
+    width: 50px;
+    height: 50px;
+  }
+}
+
+/* --- Final mobile fix for the welcome overlay --- */
+@media (max-width: 640px) {
+  .gen5-overlay {
+    align-items: center;
+    padding: 12px;
+  }
+
+  .gen5-overlay-panel {
+    width: 100%;
+    max-width: none;
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+    padding: 42px 18px 20px;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .gen5-overlay-content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .gen5-overlay-copy {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .gen5-overlay-title,
+  .gen5-overlay-desc,
+  .gen5-overlay-timeline,
+  .gen5-overlay-actions,
+  .gen5-overlay-dismiss,
+  .gen5-overlay-hint {
+    max-width: 100%;
+  }
+
+  .gen5-overlay-title {
+    font-size: clamp(1.2rem, 6vw, 1.5rem);
+    overflow-wrap: anywhere;
+  }
+
+  .gen5-overlay-desc {
+    font-size: .92rem;
+  }
+
+  .gen5-overlay-timeline li {
+    width: 100%;
+  }
+
+  .gen5-overlay-copy .countdown-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .gen5-overlay-copy .countdown-unit {
+    min-width: 0;
+  }
+
+  .gen5-overlay-image {
+    width: 100%;
+    max-height: 280px;
+  }
+}
