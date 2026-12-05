@@ -5992,3 +5992,19 @@ footer#sharedFooter a:focus-visible {
 .culture-quote p {
   color: var(--primary-dark);
 }
+
+/* --- Theme-aware news pagination --- */
+.pagination-btn:hover:not(:disabled) {
+  color: var(--primary-dark);
+  background: var(--primary-light);
+  box-shadow: 0 4px 12px var(--theme-active-shadow);
+}
+
+.pagination-btn.is-active {
+  background: var(--primary-gradient);
+  box-shadow: 0 4px 14px var(--theme-active-shadow);
+}
+
+.pagination-btn:focus-visible {
+  outline-color: var(--border-accent);
+}
