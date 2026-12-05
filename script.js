@@ -16,7 +16,8 @@ const COLOR_THEME_STORAGE_KEY = 'scc-color-theme-v1';
 const COLOR_THEME_OPTIONS = [
   { value: 'red', label: 'Đỏ' },
   { value: 'orange', label: 'Cam' },
-  { value: 'combined', label: 'Kết hợp' }
+  { value: 'green', label: 'Xanh lá' },
+  { value: 'combined', label: 'Đỏ + Cam' }
 ];
 let colorThemeStorageUnavailable = false;
 

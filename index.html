@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
@@ -23,7 +23,7 @@
   <!-- Navigation -->
   <nav class="main-nav" id="mainNav" aria-label="Điều hướng chính"></nav>
 
-  <!-- 70th anniversary and THE NEXUS fullscreen overlay -->
+  <!-- Picnic Tô Màu Thanh Xuân 2026 fullscreen overlay -->
   <div class="gen5-overlay" id="gen5Overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="gen5OverlayTitle">
     <div class="gen5-overlay-panel">
       <button type="button" class="gen5-overlay-close" id="gen5OverlayClose" aria-label="Đóng và trở lại trang chủ"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
@@ -31,14 +31,31 @@
       <div class="gen5-overlay-content">
         <div class="gen5-overlay-copy">
           <span class="gen5-overlay-badge">Sự kiện nổi bật</span>
-          <h2 class="gen5-overlay-title" id="gen5OverlayTitle">LỄ KỶ NIỆM 70 NĂM THÀNH LẬP TRƯỜNG VÀ ĐẠI NHẠC HỘI THE NEXUS 2026</h2>
+          <h2 class="gen5-overlay-title" id="gen5OverlayTitle">Chương trình picnic “TÔ MÀU THANH XUÂN 2026 - Gác lại âu lo - Cùng nhau tô sắc”</h2>
           <p class="gen5-overlay-desc">
-            Cùng CLB SCC UNETI điểm lại những khoảnh khắc đáng nhớ tại Lễ kỷ niệm 70 năm thành lập trường và Đại nhạc hội THE NEXUS 2026.
+            Một ngày hội gắn kết, cùng nhau lưu giữ những khoảnh khắc rực rỡ của tuổi trẻ SCC.
           </p>
 
+          <ul class="gen5-overlay-timeline">
+            <li><strong>Thời gian:</strong> 06h00 – 17h00, Chủ nhật, ngày 06/12/2026</li>
+            <li><strong>Địa điểm:</strong> Công viên Hồ Thiên Nga – Khu đô thị Ecopark, Văn Giang, Hưng Yên</li>
+            <li><strong>Đối tượng:</strong> Toàn thể các Anh, Chị Cựu thành viên và thành viên của CLB SCC</li>
+          </ul>
+
+          <div class="countdown-card" aria-live="polite">
+            <h3 class="countdown-title">Đếm ngược đến giờ khởi hành</h3>
+            <p class="countdown-stage-label" id="picnicCountdownLabel">Còn lại đến 06h00 ngày 06/12/2026</p>
+            <div class="countdown-grid" id="picnicCountdown" data-target="2026-12-06T06:00:00+07:00">
+              <div class="countdown-unit"><span class="countdown-value" data-unit="days">00</span><span class="countdown-unit-label">Ngày</span></div>
+              <div class="countdown-unit"><span class="countdown-value" data-unit="hours">00</span><span class="countdown-unit-label">Giờ</span></div>
+              <div class="countdown-unit"><span class="countdown-value" data-unit="minutes">00</span><span class="countdown-unit-label">Phút</span></div>
+              <div class="countdown-unit"><span class="countdown-value" data-unit="seconds">00</span><span class="countdown-unit-label">Giây</span></div>
+            </div>
+            <p class="countdown-deadline" id="picnicCountdownDeadline">Hẹn gặp các thành viên SCC tại Ecopark!</p>
+          </div>
+
           <div class="gen5-overlay-actions" style="padding-top: 15px;">
-            <a class="gen5-overlay-more" href="https://www.facebook.com/share/p/1CTjzYsQy4/" target="_blank" rel="noopener noreferrer">Bài đăng Lễ kỷ niệm <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-            <a class="gen5-overlay-more" href="https://www.facebook.com/share/p/1BbLsCcWQa/" target="_blank" rel="noopener noreferrer">THE NEXUS 2026 <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+            <span class="gen5-overlay-more">SCC – Cùng nhau tô sắc thanh xuân</span>
           </div>
 
           <label class="gen5-overlay-dismiss">
@@ -49,7 +66,7 @@
           <p class="gen5-overlay-hint">Nhấn <kbd>ESC</kbd> hoặc bấm <strong><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></strong> để đóng và trở lại trang chủ</p>
         </div>
 
-        <img class="gen5-overlay-image" src="Image/News/KyNiem70NamUNETI.jpg" alt="Lễ kỷ niệm 70 năm thành lập trường và Đại nhạc hội THE NEXUS 2026">
+        <img class="gen5-overlay-image" src="Image/Event/ToMauThanhXuan2026.jpg" alt="Chương trình picnic Tô Màu Thanh Xuân 2026">
       </div>
     </div>
   </div>
@@ -568,8 +585,47 @@
         return;
       }
 
-      const STORAGE_KEY = 'scc-gen5-overlay-dont-show';
+      const STORAGE_KEY = 'scc-tomau-thanh-xuan-2026-overlay-dont-show';
       let lastFocusedElement = null;
+
+      const countdown = document.getElementById('picnicCountdown');
+      const countdownLabel = document.getElementById('picnicCountdownLabel');
+      const countdownDeadline = document.getElementById('picnicCountdownDeadline');
+      let countdownTimer = null;
+
+      function updateCountdown() {
+        if (!countdown) {
+          return;
+        }
+
+        const target = new Date(countdown.dataset.target).getTime();
+        const remaining = Math.max(0, target - Date.now());
+        const totalSeconds = Math.floor(remaining / 1000);
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+
+        ['days', 'hours', 'minutes', 'seconds'].forEach((unit, index) => {
+          const value = [days, hours, minutes, seconds][index];
+          const element = countdown.querySelector(`[data-unit="${unit}"]`);
+          if (element) {
+            element.textContent = String(value).padStart(2, '0');
+          }
+        });
+
+        if (remaining === 0) {
+          countdownLabel.textContent = 'Chương trình đã bắt đầu!';
+          countdownDeadline.textContent = 'Chúc các thành viên SCC có một ngày picnic thật vui và đáng nhớ!';
+          if (countdownTimer) {
+            window.clearInterval(countdownTimer);
+            countdownTimer = null;
+          }
+        }
+      }
+
+      updateCountdown();
+      countdownTimer = window.setInterval(updateCountdown, 1000);
 
       function hasOptedOut() {
         try {
