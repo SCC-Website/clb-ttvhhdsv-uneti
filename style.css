@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Lexend:wght@600;700;800&display=swap');
+﻿@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Lexend:wght@600;700;800&display=swap');
 
 /* ==========================================================================
    Modern Design System & Responsive Stylesheet
@@ -4044,14 +4044,14 @@ a.achievement-card:hover { box-shadow: var(--shadow-hover); }
   border: 1px solid var(--border-accent);
 }
 
-/* --- Trang há»“ sÆ¡ thÃ nh viÃªn --- */
+/* --- Trang hồ sơ thành viên --- */
 .profile-hero { padding: 64px 28px 56px; }
 .profile-info { min-width: 0; }
 .profile-avatar-wrapper img {
   width: clamp(180px, 24vw, 250px);
   height: clamp(180px, 24vw, 250px);
   border-width: 5px;
-  box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.2), 0 22px 44px rgba(60, 0, 0, 0.38);
+  box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.2), 0 0 24px var(--theme-active-shadow), 0 22px 44px rgba(60, 0, 0, 0.38);
 }
 .info-grid {
   background: var(--surface);
@@ -6103,8 +6103,8 @@ footer#sharedFooter .copy-value:focus-visible {
 /* --- Welcome overlay reopen mail button --- */
 .gen5-overlay-reopen {
   position: fixed;
-  right: 24px;
-  bottom: 24px;
+  right: 76px;
+  bottom: 18px;
   z-index: 950;
   display: inline-flex;
   align-items: center;
@@ -6140,8 +6140,8 @@ footer#sharedFooter .copy-value:focus-visible {
 
 @media (max-width: 640px) {
   .gen5-overlay-reopen {
-    right: 16px;
-    bottom: 16px;
+    right: 66px;
+    bottom: 12px;
     width: 50px;
     height: 50px;
   }
