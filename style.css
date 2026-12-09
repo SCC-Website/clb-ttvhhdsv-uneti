@@ -1585,6 +1585,16 @@ h2[data-filter-member-heading] {
   width: 42px;
 }
 
+.pagination-ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 42px;
+  color: var(--text-muted);
+  user-select: none;
+}
+
 .pagination-btn:hover:not(:disabled) {
   border-color: var(--border-accent);
   color: var(--primary);

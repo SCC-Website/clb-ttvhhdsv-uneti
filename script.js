@@ -1313,6 +1313,44 @@ function initNewsPagination() {
     }
   }
 
+  function getPaginationItems(totalPages) {
+    if (totalPages <= 5) {
+      return Array.from({ length: totalPages }, (_, index) => ({
+        type: 'page',
+        value: index + 1
+      }));
+    }
+
+    let startPage;
+    let endPage;
+
+    if (currentPage <= 4) {
+      startPage = 1;
+      endPage = Math.min(totalPages - 1, currentPage + 2);
+    } else {
+      startPage = Math.max(2, currentPage - 2);
+      endPage = Math.min(totalPages - 1, currentPage + 2);
+    }
+
+    const pages = [1];
+    for (let page = startPage; page <= endPage; page += 1) {
+      if (page !== 1 && page !== totalPages) {
+        pages.push(page);
+      }
+    }
+    pages.push(totalPages);
+
+    const items = [];
+    pages.forEach((page, index) => {
+      const previousPage = pages[index - 1];
+      if (index > 0 && page - previousPage > 1) {
+        items.push({ type: 'ellipsis' });
+      }
+      items.push({ type: 'page', value: page });
+    });
+    return items;
+  }
+
   function updatePagination() {
     const matching = getMatchingArticles();
     const totalPages = Math.ceil(matching.length / ITEMS_PER_PAGE) || 1;
@@ -1348,7 +1386,17 @@ function initNewsPagination() {
 
       if (pagesContainer) {
         pagesContainer.innerHTML = '';
-        for (let i = 1; i <= totalPages; i++) {
+        getPaginationItems(totalPages).forEach(item => {
+          if (item.type === 'ellipsis') {
+            const ellipsis = document.createElement('span');
+            ellipsis.className = 'pagination-ellipsis';
+            ellipsis.textContent = '…';
+            ellipsis.setAttribute('aria-hidden', 'true');
+            pagesContainer.appendChild(ellipsis);
+            return;
+          }
+
+          const i = item.value;
           const pageBtn = document.createElement('button');
           pageBtn.type = 'button';
           pageBtn.className = 'pagination-btn pagination-page-btn' + (i === currentPage ? ' is-active' : '');
@@ -1363,7 +1411,7 @@ function initNewsPagination() {
             }
           });
           pagesContainer.appendChild(pageBtn);
-        }
+        });
       }
     }
 
