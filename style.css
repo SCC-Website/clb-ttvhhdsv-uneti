@@ -4305,7 +4305,7 @@ footer#sharedFooter::before {
   border-radius: 50%;
   color: #fff;
   background: var(--primary-gradient);
-  box-shadow: 0 10px 24px rgba(242, 81, 31, 0.38);
+  box-shadow: 0 10px 24px var(--theme-active-shadow);
   cursor: pointer;
   opacity: 0;
   visibility: hidden;
@@ -4313,7 +4313,7 @@ footer#sharedFooter::before {
   transition: opacity var(--transition-normal), transform var(--transition-normal), visibility var(--transition-normal), box-shadow var(--transition-fast);
 }
 .back-to-top.is-shown { opacity: 1; visibility: visible; transform: none; }
-.back-to-top:hover { box-shadow: 0 14px 30px rgba(242, 81, 31, 0.5); transform: translateY(-3px); }
+.back-to-top:hover { box-shadow: 0 14px 30px var(--theme-active-shadow); transform: translateY(-3px); }
 .back-to-top svg { width: 20px; height: 20px; }
 
 /* --- Responsive bá»• sung --- */
