@@ -4060,7 +4060,7 @@ header.hero-header,
 .profile-hero,
 .culture-hero {
   background: var(--hero-gradient);
-  box-shadow: 0 2px 6px rgba(120, 30, 10, 0.12), 0 28px 60px rgba(214, 60, 25, 0.28);
+  box-shadow: var(--shadow-lg);
 }
 header.hero-header::before,
 .profile-hero::before { opacity: 0.55; }
