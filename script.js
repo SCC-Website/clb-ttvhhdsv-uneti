@@ -1343,6 +1343,14 @@ function initNewsPagination() {
     const values = getPaginationWindow(currentPage, totalPages);
     slots.forEach((pageBtn, index) => {
       const value = values[index];
+      if (value === undefined) {
+        pageBtn.hidden = true;
+        pageBtn.disabled = true;
+        pageBtn.removeAttribute('aria-current');
+        pageBtn.removeAttribute('aria-label');
+        return;
+      }
+      pageBtn.hidden = false;
       const oldValue = pageBtn.dataset.value || '';
       const isCurrent = value !== null && value === currentPage;
       pageBtn.classList.toggle('is-ellipsis', value === null);
