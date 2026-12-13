@@ -1195,10 +1195,10 @@ function initNewsPagination() {
     return;
   }
 
-  const paginationNav = document.getElementById('newsPagination');
-  const prevBtn = document.getElementById('newsPrevBtn');
-  const nextBtn = document.getElementById('newsNextBtn');
-  const pagesContainer = document.getElementById('newsPaginationPages');
+  const paginationNavs = Array.from(document.querySelectorAll('#newsPagination, #newsPaginationTop'));
+  const prevBtns = paginationNavs.map(nav => nav.querySelector('.pagination-prev')).filter(Boolean);
+  const nextBtns = paginationNavs.map(nav => nav.querySelector('.pagination-next')).filter(Boolean);
+  const pagesContainers = paginationNavs.map(nav => nav.querySelector('.pagination-pages')).filter(Boolean);
   const statusEl = document.getElementById('newsPaginationStatus');
   const searchInput = document.getElementById('newsSearchInput');
   const searchClear = document.getElementById('newsSearchClear');
@@ -1210,6 +1210,7 @@ function initNewsPagination() {
 
   const ITEMS_PER_PAGE = 9;
   let currentPage = 1;
+  let previousPage = 1;
   let currentFilter = 'all';
   let currentQuery = '';
   let currentYear = 'all';
@@ -1313,42 +1314,78 @@ function initNewsPagination() {
     }
   }
 
-  function getPaginationItems(totalPages) {
-    if (totalPages <= 5) {
-      return Array.from({ length: totalPages }, (_, index) => ({
-        type: 'page',
-        value: index + 1
-      }));
+  function getPaginationWindow(page, totalPages) {
+    if (totalPages <= 7) {
+      return Array.from({ length: totalPages }, (_, index) => index + 1);
     }
+    if (page <= 4) return [1, 2, 3, 4, 5, null, totalPages];
+    if (page >= totalPages - 3) return [1, null, totalPages - 4, totalPages - 3, totalPages - 2, totalPages - 1, totalPages];
+    return [1, null, page - 1, page, page + 1, null, totalPages];
+  }
 
-    let startPage;
-    let endPage;
-
-    if (currentPage <= 4) {
-      startPage = 1;
-      endPage = Math.min(totalPages - 1, currentPage + 2);
-    } else {
-      startPage = Math.max(2, currentPage - 2);
-      endPage = Math.min(totalPages - 1, currentPage + 2);
-    }
-
-    const pages = [1];
-    for (let page = startPage; page <= endPage; page += 1) {
-      if (page !== 1 && page !== totalPages) {
-        pages.push(page);
+  function renderAnimatedPages(totalPages, goingBack) {
+    if (!pagesContainers.length) return;
+    pagesContainers.forEach(pagesContainer => {
+    let pill = pagesContainer.querySelector('.pagination-pill');
+    if (!pill) {
+      pagesContainer.innerHTML = '<span class="pagination-pill" aria-hidden="true"></span>';
+      pill = pagesContainer.querySelector('.pagination-pill');
+      for (let index = 0; index < 7; index += 1) {
+        const pageBtn = document.createElement('button');
+        pageBtn.type = 'button';
+        pageBtn.className = 'pagination-page-slot';
+        pageBtn.innerHTML = '<span></span>';
+        pagesContainer.appendChild(pageBtn);
       }
     }
-    pages.push(totalPages);
 
-    const items = [];
-    pages.forEach((page, index) => {
-      const previousPage = pages[index - 1];
-      if (index > 0 && page - previousPage > 1) {
-        items.push({ type: 'ellipsis' });
+    const slots = Array.from(pagesContainer.querySelectorAll('.pagination-page-slot'));
+    const values = getPaginationWindow(currentPage, totalPages);
+    slots.forEach((pageBtn, index) => {
+      const value = values[index];
+      const oldValue = pageBtn.dataset.value || '';
+      const isCurrent = value !== null && value === currentPage;
+      pageBtn.classList.toggle('is-ellipsis', value === null);
+      pageBtn.classList.toggle('is-back', Boolean(goingBack));
+      pageBtn.disabled = value === null;
+      pageBtn.tabIndex = value === null ? -1 : 0;
+      pageBtn.setAttribute('aria-hidden', value === null ? 'true' : 'false');
+      if (isCurrent) pageBtn.setAttribute('aria-current', 'page');
+      else pageBtn.removeAttribute('aria-current');
+      if (value === null) pageBtn.removeAttribute('aria-label');
+      else pageBtn.setAttribute('aria-label', 'Trang ' + value);
+      if (oldValue === String(value)) return;
+
+      pageBtn.dataset.value = String(value);
+      const label = value === null ? '…' : String(value);
+      const oldSpan = pageBtn.querySelector('span');
+      if (!oldSpan || !oldValue) {
+        if (oldSpan) oldSpan.textContent = label;
+        return;
       }
-      items.push({ type: 'page', value: page });
+      pageBtn.querySelectorAll('.is-out').forEach(span => span.remove());
+      oldSpan.className = 'is-out';
+      const newSpan = document.createElement('span');
+      newSpan.textContent = label;
+      newSpan.className = 'is-in';
+      pageBtn.appendChild(newSpan);
+      window.setTimeout(() => {
+        if (oldSpan.isConnected) oldSpan.remove();
+      }, 320);
     });
-    return items;
+
+    const activeIndex = values.indexOf(currentPage);
+    pill.style.setProperty('--x', Math.max(0, activeIndex) * 34 + 'px');
+    pill.classList.remove('is-squish');
+    void pill.offsetWidth;
+    pill.classList.add('is-squish');
+    slots.forEach(pageBtn => {
+      pageBtn.onclick = () => {
+        const value = Number(pageBtn.dataset.value);
+        if (value && value !== currentPage) goToPage(value);
+      };
+    });
+    });
   }
 
   function updatePagination() {
@@ -1372,47 +1409,22 @@ function initNewsPagination() {
       article.style.display = isVisible ? '' : 'none';
     });
 
-    if (paginationNav) {
-      paginationNav.style.display = matching.length > 0 ? 'flex' : 'none';
+    if (paginationNavs.length) {
+      paginationNavs.forEach(nav => {
+        nav.style.display = matching.length > 0 ? 'flex' : 'none';
+      });
 
-      if (prevBtn) {
+      prevBtns.forEach(prevBtn => {
         prevBtn.disabled = currentPage <= 1;
         prevBtn.setAttribute('aria-disabled', String(currentPage <= 1));
-      }
-      if (nextBtn) {
+      });
+      nextBtns.forEach(nextBtn => {
         nextBtn.disabled = currentPage >= totalPages;
         nextBtn.setAttribute('aria-disabled', String(currentPage >= totalPages));
-      }
+      });
 
-      if (pagesContainer) {
-        pagesContainer.innerHTML = '';
-        getPaginationItems(totalPages).forEach(item => {
-          if (item.type === 'ellipsis') {
-            const ellipsis = document.createElement('span');
-            ellipsis.className = 'pagination-ellipsis';
-            ellipsis.textContent = '…';
-            ellipsis.setAttribute('aria-hidden', 'true');
-            pagesContainer.appendChild(ellipsis);
-            return;
-          }
-
-          const i = item.value;
-          const pageBtn = document.createElement('button');
-          pageBtn.type = 'button';
-          pageBtn.className = 'pagination-btn pagination-page-btn' + (i === currentPage ? ' is-active' : '');
-          pageBtn.textContent = String(i);
-          pageBtn.setAttribute('aria-label', 'Trang ' + i);
-          if (i === currentPage) {
-            pageBtn.setAttribute('aria-current', 'page');
-          }
-          pageBtn.addEventListener('click', () => {
-            if (currentPage !== i) {
-              goToPage(i);
-            }
-          });
-          pagesContainer.appendChild(pageBtn);
-        });
-      }
+      renderAnimatedPages(totalPages, currentPage < previousPage);
+      previousPage = currentPage;
     }
 
     if (statusEl) {
@@ -1441,15 +1453,15 @@ function initNewsPagination() {
     }
   }
 
-  if (prevBtn) {
+  prevBtns.forEach(prevBtn => {
     prevBtn.addEventListener('click', () => {
       if (currentPage > 1) {
         goToPage(currentPage - 1);
       }
     });
-  }
+  });
 
-  if (nextBtn) {
+  nextBtns.forEach(nextBtn => {
     nextBtn.addEventListener('click', () => {
       const matching = getMatchingArticles();
       const totalPages = Math.ceil(matching.length / ITEMS_PER_PAGE) || 1;
@@ -1457,7 +1469,7 @@ function initNewsPagination() {
         goToPage(currentPage + 1);
       }
     });
-  }
+  });
 
   filterButtons.forEach(btn => {
     btn.addEventListener('click', () => {

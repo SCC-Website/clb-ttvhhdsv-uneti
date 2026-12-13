@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
@@ -9,6 +9,105 @@
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=12">
   <link id="siteFavicon" rel="icon" type="image/png" sizes="192x192" href="Image/SCC-Logo.png?v=2">
+  <style id="news-pagination-enhancement">
+    /* Scoped enhancement: intentionally does not alter global theme tokens or other controls. */
+    .news-pagination .pagination-pages {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(7, 32px);
+      gap: 2px;
+      align-items: center;
+    }
+    .news-pagination .pagination-pill {
+      position: absolute;
+      z-index: 0;
+      inset: 0 auto auto 0;
+      width: 32px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--primary-gradient);
+      transform: translateX(var(--x, 0px));
+      transition: transform .55s cubic-bezier(.34,1.45,.64,1);
+      pointer-events: none;
+    }
+    .news-pagination .pagination-pill.is-squish {
+      animation: news-pagination-squish .55s cubic-bezier(.2,.8,.2,1);
+    }
+    @keyframes news-pagination-squish {
+      35% { scale: 1.22 .9; }
+    }
+    .news-pagination .pagination-page-slot {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 36px;
+      padding: 0;
+      overflow: hidden;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--primary-dark);
+      font: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      transition: color .3s, background .2s;
+    }
+    .news-pagination .pagination-page-slot:hover:not(.is-ellipsis):not([aria-current]) {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+    .news-pagination .pagination-page-slot[aria-current="page"] { color: var(--text-light); }
+    .news-pagination .pagination-page-slot.is-ellipsis {
+      color: var(--primary);
+      cursor: default;
+    }
+    .news-pagination .pagination-page-slot > span {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+    }
+    .news-pagination .pagination-page-slot > span.is-in {
+      animation: news-pagination-in .4s cubic-bezier(.34,1.45,.64,1);
+    }
+    .news-pagination .pagination-page-slot > span.is-out {
+      animation: news-pagination-out .3s cubic-bezier(.2,.8,.2,1) forwards;
+    }
+    .news-pagination .pagination-page-slot.is-back > span.is-in {
+      animation-name: news-pagination-in-back;
+    }
+    .news-pagination .pagination-page-slot.is-back > span.is-out {
+      animation-name: news-pagination-out-back;
+    }
+    @keyframes news-pagination-in { from { transform: translateY(22px); opacity: 0; } }
+    @keyframes news-pagination-out { to { transform: translateY(-22px); opacity: 0; } }
+    @keyframes news-pagination-in-back { from { transform: translateY(-22px); opacity: 0; } }
+    @keyframes news-pagination-out-back { to { transform: translateY(22px); opacity: 0; } }
+    .news-pagination .pagination-page-slot:focus-visible {
+      z-index: 2;
+      outline: 2px solid var(--border-accent);
+      outline-offset: 1px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .news-pagination .pagination-pill,
+      .news-pagination .pagination-pill.is-squish,
+      .news-pagination .pagination-page-slot,
+      .news-pagination .pagination-page-slot > span {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+    @media (max-width: 600px) {
+      .news-pagination .pagination-pages { grid-template-columns: repeat(7, 32px); gap: 2px; }
+      .news-pagination .pagination-pill,
+      .news-pagination .pagination-page-slot { width: 32px; height: 36px; }
+    }
+    #newsPaginationTop { margin: 0 auto 20px; }
+  </style>
 </head>
 <body>
 <div class="top-banner">
@@ -67,7 +166,36 @@
       </div>
 
       <div class="events-section">
+        <nav class="news-pagination" id="newsPaginationTop" aria-label="Phân trang tin tức phía trên">
+          <button class="pagination-btn pagination-nav-btn pagination-prev" id="newsPrevBtnTop" type="button" aria-label="Trang trước">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 18-6-6 6-6"/></svg>
+            <span>Trước</span>
+          </button>
+          <div class="pagination-pages" id="newsPaginationPagesTop" role="group" aria-label="Danh sách trang"></div>
+          <button class="pagination-btn pagination-nav-btn pagination-next" id="newsNextBtnTop" type="button" aria-label="Trang sau">
+            <span>Sau</span>
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </nav>
         <div class="events-featured-grid" id="newsGrid">
+
+          <article class="event-card" data-filter-news-item="vhhd" data-news-date="2026-11-29">
+            <div class="event-img-wrap">
+              <span class="event-badge">07-11/12/2026</span>
+              <img src="Image/VHHD/VHHD_07-11_12_2026.jpg" alt="TIÊU ĐIỂM TUYÊN TRUYỀN VĂN HÓA HỌC ĐƯỜNG SINH VIÊN UNETI" loading="lazy">
+            </div>
+            <div class="event-body">
+              <div class="event-date" aria-label="Ngày đăng">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <span>Ngày đăng: <time class="event-date-value">13/12/2026</time></span>
+              </div>
+              <h3 class="event-title"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg> TIÊU ĐIỂM TUYÊN TRUYỀN VĂN HÓA HỌC ĐƯỜNG SINH VIÊN UNETI <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72"/><path d="m14 7 3 3"/><path d="M5 6v4"/><path d="M19 14v4"/><path d="M10 2v2"/><path d="M7 8H3"/><path d="M21 16h-4"/><path d="M11 3H9"/></svg></h3>
+              <a href="https://www.facebook.com/share/p/1FVRDX3a6G/" target="_blank" rel="noopener noreferrer" class="event-link-btn">
+                <span>Xem chi tiết bài viết</span>
+                <span><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+              </a>
+            </div>
+          </article>
 
           <article class="event-card" data-filter-news-item="events" data-news-date="2026-12-08">
             <div class="event-img-wrap">
