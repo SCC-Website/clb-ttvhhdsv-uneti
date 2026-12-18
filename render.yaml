@@ -13,7 +13,7 @@ services:
       - key: HOST
         value: "0.0.0.0"
       - key: MONGODB_DB
-        value: scc_diary
+        value: scc_rating
       - key: CORS_ORIGINS
         value: https://scc-website.github.io
       - key: COOKIE_SECURE

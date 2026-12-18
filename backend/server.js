@@ -12,7 +12,7 @@ const projectRoot = path.resolve(__dirname, '..');
 const app = express();
 const host = process.env.HOST || '127.0.0.1';
 const port = Number(process.env.PORT || 3000);
-const databaseName = process.env.MONGODB_DB || 'scc_diary';
+const databaseName = process.env.MONGODB_DB || 'scc_rating';
 const cookieName = 'scc_session';
 const sessionLifetimeMs = 30 * 24 * 60 * 60 * 1000;
 const corsOrigins = new Set((process.env.CORS_ORIGINS || '').split(',').map(value => value.trim()).filter(Boolean).map(value => {
@@ -30,6 +30,26 @@ const allowedCompanions = new Set([
 ]);
 const feedbackCategories = new Set(['elevator', 'cleanliness', 'noise', 'attire', 'communication', 'other']);
 const feedbackCampuses = new Set(['', 'Minh Khai', 'Lĩnh Nam', 'Ninh Bình', 'Khác']);
+const ratingCooldownMs = 24 * 60 * 60 * 1000;
+
+function validRatingClientId(value) {
+  return typeof value === 'string' && /^[a-f0-9-]{36}$/iu.test(value);
+}
+
+async function siteRatingStats() {
+  const rows = await collections.siteRatings.aggregate([
+    { $group: { _id: '$rating', count: { $sum: 1 } } }
+  ]).toArray();
+  const distribution = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+  let count = 0;
+  let sum = 0;
+  for (const row of rows) {
+    distribution[row._id] = row.count;
+    count += row.count;
+    sum += row._id * row.count;
+  }
+  return { average: count ? Math.round((sum / count) * 10) / 10 : 0, count, distribution };
+}
 
 let mongoClient = null;
 let collections = null;
@@ -163,6 +183,43 @@ api.get('/health', (_req, res) => {
   const ready = Boolean(collections);
   res.status(ready ? 200 : 503).json({ ready });
 });
+
+api.get('/site-rating', apiUnavailable, asyncRoute(async (req, res) => {
+  const clientId = req.query.clientId;
+  if (!validRatingClientId(clientId)) return res.status(400).json({ error: 'Mã trình duyệt đánh giá không hợp lệ.' });
+  const clientHash = sha256(clientId.toLowerCase());
+  const [stats, cooldown] = await Promise.all([
+    siteRatingStats(),
+    collections.siteRatingCooldowns.findOne({ _id: clientHash }, { projection: { nextAvailableAt: 1 } })
+  ]);
+  const nextAvailableAt = cooldown?.nextAvailableAt > new Date() ? cooldown.nextAvailableAt : null;
+  res.json({ stats, nextAvailableAt });
+}));
+
+api.post('/site-rating', feedbackLimiter, apiUnavailable, asyncRoute(async (req, res) => {
+  const clientId = req.body?.clientId;
+  const rating = req.body?.rating;
+  if (!validRatingClientId(clientId)) return res.status(400).json({ error: 'Mã trình duyệt đánh giá không hợp lệ.' });
+  if (!Number.isInteger(rating) || rating < 1 || rating > 5) return res.status(400).json({ error: 'Hãy chọn từ 1 đến 5 sao.' });
+  const clientHash = sha256(clientId.toLowerCase());
+  const now = new Date();
+  const nextAvailableAt = new Date(now.getTime() + ratingCooldownMs);
+  try {
+    await collections.siteRatingCooldowns.insertOne({ _id: clientHash, nextAvailableAt, updatedAt: now });
+  } catch (error) {
+    if (error?.code !== 11000) throw error;
+    const updated = await collections.siteRatingCooldowns.updateOne(
+      { _id: clientHash, nextAvailableAt: { $lte: now } },
+      { $set: { nextAvailableAt, updatedAt: now } }
+    );
+    if (!updated.matchedCount) {
+      const cooldown = await collections.siteRatingCooldowns.findOne({ _id: clientHash }, { projection: { nextAvailableAt: 1 } });
+      return res.status(429).json({ error: 'Bạn đã đánh giá gần đây. Vui lòng chờ đủ 24 giờ.', nextAvailableAt: cooldown?.nextAvailableAt || nextAvailableAt });
+    }
+  }
+  await collections.siteRatings.insertOne({ rating, createdAt: now });
+  res.status(201).json({ ok: true, nextAvailableAt, stats: await siteRatingStats() });
+}));
 
 api.post('/culture-feedback', feedbackLimiter, apiUnavailable, asyncRoute(async (req, res) => {
   const category = req.body?.category;
@@ -320,7 +377,9 @@ async function connectMongo() {
     users: database.collection('users'),
     sessions: database.collection('sessions'),
     plays: database.collection('plays'),
-    cultureFeedback: database.collection('culture_feedback')
+    cultureFeedback: database.collection('culture_feedback'),
+    siteRatings: database.collection('site_ratings'),
+    siteRatingCooldowns: database.collection('site_rating_cooldowns')
   };
   await Promise.all([
     collections.users.createIndex({ loginIdHash: 1 }, { unique: true, name: 'unique_login_id_hash' }),
@@ -328,7 +387,9 @@ async function connectMongo() {
     collections.sessions.createIndex({ userId: 1 }, { name: 'sessions_by_user' }),
     collections.plays.createIndex({ score: -1, createdAt: -1 }, { name: 'leaderboard_score_date' }),
     collections.plays.createIndex({ userId: 1, createdAt: -1 }, { name: 'history_by_user_date' }),
-    collections.cultureFeedback.createIndex({ createdAt: -1 }, { name: 'culture_feedback_by_date' })
+    collections.cultureFeedback.createIndex({ createdAt: -1 }, { name: 'culture_feedback_by_date' }),
+    collections.siteRatings.createIndex({ createdAt: -1 }, { name: 'site_ratings_by_date' }),
+    collections.siteRatingCooldowns.createIndex({ nextAvailableAt: 1 }, { name: 'rating_cooldowns_by_expiry' })
   ]);
   console.log('MongoDB Atlas connection is ready.');
 }

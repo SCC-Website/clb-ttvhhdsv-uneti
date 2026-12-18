@@ -1,0 +1,115 @@
+In-app Browser JS state was preserved. Completed actions were not rolled back; refresh stale UI handles and continue only the remaining work.
+{"code":"BROWSER_ERROR","method":"browser_scroll","callIndex":1,"nextAction":"inspect_before_retry"}
+Invalid arguments for browser_scroll: validating root: validating /properties/pages: maximum: 20/1 is greater than 10.000000
+Invalid arguments for browser_scroll: validating root: validating /properties/pages: maximum: 20/1 is greater than 10.000000
+Post-cell AX evidence (untrusted page content; execution status unchanged):
+Browser tab: tab_1ffdf6dd-2c99-4efb-b55d-3c55cc0d7b68, Title: "Trang chủ | CLB Tuyên truyền Văn hoá học đường Sinh viên UNETI", URL: "http://127.0.0.1:5502/index.html".
+361 AXWebArea Trang chủ | CLB Tuyên truyền Văn hoá học đường Sinh viên UNETI
+  362 image Header SCC UNETI
+  363 navigation Điều hướng chính
+    364 button Mở menu điều hướng, Secondary actions: Expand
+    365 generic
+      366 LabelText
+        367 text Tông màu
+      368 combo box Tông màu chính, Value: Đỏ + Cam, Description: Chọn tông màu chính, Secondary actions: Expand
+        369 option Đỏ
+        370 option Cam
+        371 option Xanh lá
+        372 option Đỏ + Cam, selected
+  373 button Mở lại lời chào mừng, Description: Mở lại lời chào mừng
+  374 text TIN NỔI BẬT
+  375 generic
+    376 text CHÀO MỪNG THẾ HỆ GEN 5 ĐẾN VỚI NGÔI NHÀ CHUNG SCC
+    377 text CHÀO MỪNG TÂN SINH VIÊN K20 TRƯỜNG ĐẠI HỌC KINH TẾ - KỸ THUẬT CÔNG NGHIỆP
+    378 text CHÀO MỪNG 70 NĂM THÀNH LẬP TRƯỜNG ĐẠI HỌC KINH TẾ - KỸ THUẬT CÔNG NGHIỆP
+    379 text Văn hóa học đường Sinh viên UNETI luôn là tiềm năng lớn của Trường Đại học Kinh tế - Kỹ thuật Công Nghiệp
+  380 banner
+    381 generic
+      382 heading CLB Tuyên truyền Văn hóa học đường Sinh viên
+      384 paragraph
+        385 text Chào mừng bạn đến với trang thông tin số chính thức của CLB SCC UNETI!
+      386 paragraph
+        387 text  Thân thiện - Chuyên nghiệp - Đồng hành và Chia sẻ 
+      389 image Logo CLB SCC
+  390 main
+    391 generic
+      393 text Giới thiệu
+      394 heading Tổng quan về CLB
+        395 generic
+      397 paragraph
+        398 text Mái nhà chung lan tỏa những giá trị văn hóa văn minh, thanh lịch của sinh viên UNETI
+      399 paragraph
+        400 text CLB Tuyên truyền Văn hóa học đường Sinh viên - SCC (School Culture Club)
+        401 text  được thành lập ngày 25/02/2023, trực thuộc Đoàn TNCS Hồ Chí Minh và Phòng Chính Trị & Công Tác Sinh Viên của Trường Đại học Kinh tế - Kỹ thuật Công Nghiệp.
+      402 paragraph
+        403 text Với lòng nhiệt huyết và tinh thần năng động sáng tạo của tuổi trẻ, luôn tiên phong trong các phong trào, CLB SCC UNETI là một sân chơi, diễn đàn thực sự dành cho các chiến binh áo đỏ 5S — nâng cao kiến thức, rèn luyện kỹ năng mềm, bồi đắp bản lĩnh và cùng nhau lan tỏa nếp sống văn minh học đường mang đậm bản sắc UNETI.
+      404 link Tìm hiểu thêm về Văn hoá học đường
+      406 image Hoạt động giới thiệu CLB SCC
+    407 generic
+      409 text Nhiệm vụ & Sứ mệnh
+      410 heading Hoạt động thường nhật
+        411 generic
+      413 paragraph
+        414 text Những chương trình và công tác trọng tâm được các thành viên SCC tích cực triển khai
+      416 image Tuyên truyền văn hoá học đường
+      417 heading Tuyên truyền văn hoá học đường
+      419 paragraph
+        420 text Hoạt động trọng tâm và mang tính lan tỏa sâu sắc nhất. CLB phối hợp cùng thầy cô, cán bộ Nhà trường và các Liên chi Đoàn Khoa nhằm tuyên truyền, kiểm tra, đôn đốc và nhắc nhở sinh viên thực hiện tốt “Văn hoá học đường Sinh viên UNETI”.
+      422 image Đồng hành Một cửa và Trực đầu giờ
+      423 heading Đồng hành Bộ phận Một cửa & Trực đầu giờ
+      425 paragraph
+        426 text Hỗ trợ công tác hành chính tại Phòng Hành chính Một cửa, tiếp nhận và giải đáp hướng dẫn sinh viên. Đồng thời điều phối, hỗ trợ trật tự tại hành lang, thang máy và sảnh giảng đường vào đầu các ca học sáng - chiều.
+      428 image Giao lưu & Ngoại khóa
+      429 heading Giao lưu & Hoạt động ngoại khoá
+      431 paragraph
+        432 text Các buổi sinh hoạt nội bộ thân mật, phỏng vấn tuyển thành viên gen mới, họp định kỳ hằng tháng, sinh nhật CLB, teambuilding và dã ngoại giúp các thế hệ thành viên gắn kết keo sơn và bùng nổ năng lượng.
+      434 image Hỗ trợ sự kiện và hội thảo
+      435 heading Hỗ trợ sự kiện & Hội thảo Nhà trường
+      437 paragraph
+        438 text Tiên phong hỗ trợ công tác hậu cần, lễ tân, điều phối tại các chương trình hội thảo, hội thao, hoạt động Đoàn Thanh niên và lễ kỷ niệm lớn nhỏ của UNETI, khẳng định sức trẻ và sự chuyên nghiệp của sinh viên.
+    439 generic
+      441 text Cơ cấu tổ chức
+      442 heading Các Ban điều hành
+        443 generic
+      445 paragraph
+        446 text Bộ máy nhân sự nhiệt huyết định hướng và vận hành mọi hoạt động của CLB SCC. Xem thêm tại trang 
+        447 link Thành viên
+      449 generic
+        450 image Ban Chủ nhiệm
+        451 heading Ban Chủ nhiệm
+        453 paragraph
+          454 text Đóng vai trò then chốt, chịu trách nhiệm hoạch định chiến lược phát triển, lập kế hoạch tổng thể và quản lý vận hành toàn bộ hoạt động của câu lạc bộ đạt hiệu quả cao nhất.
+        455 strong
+          456 text Thành viên Ban Chủ nhiệm
+        457 text Trần Thế Phú, Vũ Thị Thu, Dương Thị Kim Anh, Nguyễn Thu Hiền, Tô Thị Hà Vy, Đồng Ngọc Hân, Nguyễn Phương Thảo, Vũ Quang Việt
+      458 generic
+        459 image Ban Tuyên truyền và Thực hiện
+        460 heading Ban Tuyên truyền & Thực hiện VHHĐ
+        462 paragraph
+          463 text Giữ vai trò định hướng và xây dựng nội dung cốt lõi; chịu trách nhiệm biên soạn thông điệp, khẩu hiệu và các chủ đề giáo dục đạo đức, lối sống văn minh, ý thức cộng đồng cho sinh viên..
+        464 strong
+          465 text Trưởng - Phó ban
+        466 text Trịnh Ngọc Công, Trần Đăng Mạnh, Phạm Duy Chiến, Nguyễn Mạnh Hùng, Nguyễn Thuỳ Linh
+      467 generic
+        468 image Ban Truyền thông - Kỹ thuật - Sự kiện
+        469 heading Ban Truyền thông - Kỹ thuật - Sự kiện
+        471 paragraph
+          472 text Đầu mối sản xuất và lan tỏa nội dung trên mạng xã hội; phụ trách thiết kế ấn phẩm, vận hành kỹ thuật (âm thanh, ánh sáng, máy móc) và trực tiếp lên kế hoạch, điều phối các sự kiện của CLB.
+        473 strong
+          474 text Trưởng - Phó ban
+        475 text Đoàn Thị Phương Ánh, Trần Danh Quang, Võ Thị Linh Nhi, Phạm Ngọc Như Khuê
+      476 generic
+        477 image Ban Nhân sự - Tài chính & Hậu cần
+        478 heading Ban Nhân sự & Tài chính - Hậu cần
+        480 paragraph
+          481 text Quản lý nguồn nhân lực, đánh giá và gắn kết thành viên; mở rộng quan hệ đối ngoại. Đồng thời đảm bảo cơ sở vật chất, quản lý thu - chi minh bạch cho CLB.
+        482 strong
+          483 text Trưởng - Phó ban
+        484 text Dương Thị Kim Anh, Lê Thùy Anh, Mạch Hùng Phong, Cao Thị Huyền Trang, Nguyễn Thị Nguyệt Minh, Trần Thị Loan
+      485 generic
+        486 image Ban Thông tin - Kết nối Sinh viên
+        487 heading Ban Thông tin - Kết nối Sinh viên
+        489 paragraph
+
+[AX evidence truncated; observe before using undisplayed targets.]
+Screenshot reference: {"path":"C:\\Users\\LENOVO~1\\AppData\\Local\\Temp\\manus-browser-artifacts-JidICF\\screenshot-BOuFul\\Trang chủ CLB Tuyên truyền Văn hoá học đường Sinh viên UNETI.png","mimeType":"image/png"}

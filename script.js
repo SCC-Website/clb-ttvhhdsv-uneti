@@ -322,8 +322,29 @@ function renderFooter() {
             <a href="https://uneti.edu.vn" target="_blank" rel="noopener noreferrer">https://uneti.edu.vn</a>
           </div>
         </div>
+        <section class="site-rating" data-site-rating aria-labelledby="footer-rating-title">
+          <h3 id="footer-rating-title">Đánh giá SCC</h3>
+          <div class="rating-overview">
+            <div class="rating-score-block"><strong data-rating-average>0.0</strong><span class="rating-score-stars" aria-hidden="true">★★★★★</span><span data-rating-count>0 lượt đánh giá</span></div>
+            <div class="rating-distribution" aria-label="Phân bố số sao">
+              <div class="rating-row" data-rating-row="5"><span>5★</span><span class="rating-bar"><span class="rating-bar-fill"></span></span><span class="rating-percent">0%</span><span class="rating-row-count">0</span></div>
+              <div class="rating-row" data-rating-row="4"><span>4★</span><span class="rating-bar"><span class="rating-bar-fill"></span></span><span class="rating-percent">0%</span><span class="rating-row-count">0</span></div>
+              <div class="rating-row" data-rating-row="3"><span>3★</span><span class="rating-bar"><span class="rating-bar-fill"></span></span><span class="rating-percent">0%</span><span class="rating-row-count">0</span></div>
+              <div class="rating-row" data-rating-row="2"><span>2★</span><span class="rating-bar"><span class="rating-bar-fill"></span></span><span class="rating-percent">0%</span><span class="rating-row-count">0</span></div>
+              <div class="rating-row" data-rating-row="1"><span>1★</span><span class="rating-bar"><span class="rating-bar-fill"></span></span><span class="rating-percent">0%</span><span class="rating-row-count">0</span></div>
+            </div>
+          </div>
+          <form data-rating-form>
+            <p class="rating-prompt">Bạn đánh giá trải nghiệm của mình thế nào?</p>
+            <div class="rating-choice" role="group" aria-label="Chọn số sao">
+              <button type="button" data-rating-value="1" aria-label="1 sao" aria-pressed="false">★</button><button type="button" data-rating-value="2" aria-label="2 sao" aria-pressed="false">★</button><button type="button" data-rating-value="3" aria-label="3 sao" aria-pressed="false">★</button><button type="button" data-rating-value="4" aria-label="4 sao" aria-pressed="false">★</button><button type="button" data-rating-value="5" aria-label="5 sao" aria-pressed="false">★</button>
+            </div>
+            <span data-rating-selection class="rating-selection"></span>
+            <button class="rating-submit" type="submit" data-rating-submit disabled>Gửi đánh giá</button>
+          </form>
+          <p class="rating-status" data-rating-status aria-live="polite">Đang tải đánh giá…</p>
+        </section>
       </div>
-
       <div class="footer-col">
         <h3>Kênh Truyền Thông</h3>
         <ul class="footer-links">
@@ -384,6 +405,19 @@ function renderFooter() {
   `;
 
   document.body.appendChild(footer);
+  const ratingConfig = document.createElement('script');
+  ratingConfig.src = new URL('diary-api-config.js', BASE_URL).href;
+  ratingConfig.onload = () => {
+    const ratingScript = document.createElement('script');
+    ratingScript.src = new URL('ratings.js?v=2', BASE_URL).href;
+    document.body.appendChild(ratingScript);
+  };
+  ratingConfig.onerror = () => {
+    const ratingScript = document.createElement('script');
+    ratingScript.src = new URL('ratings.js?v=2', BASE_URL).href;
+    document.body.appendChild(ratingScript);
+  };
+  document.body.appendChild(ratingConfig);
   initVisitCounter();
 }
 
