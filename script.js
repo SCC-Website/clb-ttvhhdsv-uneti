@@ -364,6 +364,11 @@ function renderFooter() {
             </a>
           </li>
           <li>
+            <a href="https://tuoitre.uneti.edu.vn/" target="_blank" rel="noopener noreferrer">
+              ${icon('globe')} Đoàn Thanh Niên - Hội Sinh Viên UNETI
+            </a>
+          </li>
+          <li>
             <a href="https://tiktok.com/@uneti.clb.scc" target="_blank" rel="noopener noreferrer">
               <img src="${tiktokIconUrl}" alt="TikTok" class="footer-icon" width="18" height="18" loading="lazy"> TikTok CLB SCC UNETI
             </a>
@@ -386,9 +391,20 @@ function renderFooter() {
               024 3233 6137
             </button>
           </div>
-          <div class="footer-info-item">
+          <div class="footer-info-item footer-address-item">
             <span>${icon('mapPin')} Địa chỉ:</span>
-            <span>Trường ĐH Kinh tế - Kỹ thuật Công nghiệp (UNETI)</span>
+            <div class="footer-address-list">
+              <p class="footer-address-school"><b>Trường ĐH Kinh tế - Kỹ thuật Công nghiệp (UNETI)</b></p>
+              <div class="footer-address-group">
+                <p><b>Phân hiệu Hà Nội:</b></p>
+                <p>Cơ sở Minh Khai: Số 454-456 Minh Khai, Phường Vĩnh Tuy, TP. Hà Nội</p>
+                <p>Cơ sở Lĩnh Nam: Số 218 Lĩnh Nam, Phường Hoàng Mai, TP. Hà Nội</p>
+              </div>
+              <div class="footer-address-group">
+                <p><b>Phân hiệu Ninh Bình:</b></p>
+                <p>Cơ sở Nam Định: Số 353 Trần Hưng Đạo, Phường Nam Định, Tỉnh Ninh Bình</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
