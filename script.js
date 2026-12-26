@@ -1,4 +1,4 @@
-document.addEventListener('contextmenu', event => {
+﻿document.addEventListener('contextmenu', event => {
   if (event.target.closest('img')) {
     event.preventDefault();
   }
@@ -72,7 +72,11 @@ function icon(name, size = 18) {
 const navigationItems = [
   { path: 'index.html', label: 'Trang chủ' },
   { path: 'VHHD.html', label: 'Văn hoá học đường sinh viên' },
-  { path: 'News.html', label: 'Tin tức' },
+  { path: 'News.html', 
+    label: 'Tin tức',
+    children: [{ path: 'NhinLai2026.html', label: 'Nhìn lại 2026' }]
+
+  },
   {
     path: 'Member.html',
     label: 'Thành viên',
