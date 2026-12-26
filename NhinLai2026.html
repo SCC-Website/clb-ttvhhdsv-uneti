@@ -133,6 +133,49 @@
     @media(max-width:760px){.recap-gallery__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.recap-gallery__card{border-radius:15px}.recap-gallery__caption{padding:12px;font-size:.83rem}.recap-lightbox__stage{padding:10px}.recap-lightbox__image{max-width:96vw;max-height:calc(100dvh - 130px)}.recap-lightbox__arrow{top:auto;bottom:8px;transform:none}}
     @media(max-width:420px){.recap-gallery__grid{grid-template-columns:1fr;max-width:360px;margin:auto}.recap-lightbox__arrow{bottom:4px;width:44px;height:44px}}
     @media(prefers-reduced-motion:reduce){.recap-gallery__card,.recap-gallery__photo img,.recap-lightbox__button{transition:none}}
+    @keyframes recap-focus-bg{0%{opacity:.22;filter:blur(14px) saturate(.62);transform:scale(1.08)}100%{opacity:.58;filter:blur(0) saturate(.83);transform:scale(1)}}
+    @keyframes recap-focus-rise{0%{opacity:0;filter:blur(10px);transform:translateY(16px)}100%{opacity:1;filter:blur(0);transform:translateY(0)}}
+    @keyframes recap-focus-stamp{0%{opacity:0;filter:blur(16px);transform:scale(1.12)}100%{opacity:1;filter:blur(0);transform:scale(1)}}
+    @keyframes recap-focus-line{0%{opacity:0;transform:scaleX(0)}100%{opacity:1;transform:scaleX(1)}}
+    @keyframes recap-focus-photo{0%{opacity:0;filter:blur(12px) saturate(.75);transform:translateY(22px) scale(1.05)}100%{opacity:1;filter:blur(0) saturate(1);transform:translateY(0) scale(1)}}
+    .recap-hero__image{animation:recap-focus-bg 1.75s cubic-bezier(.22,1,.36,1) backwards}
+    .recap-kicker{animation:recap-focus-rise .95s cubic-bezier(.22,1,.36,1) .14s backwards}
+    .recap-kicker::before{transform-origin:left;animation:recap-focus-line .8s cubic-bezier(.22,1,.36,1) .28s backwards}
+    .recap-hero h1{animation:recap-focus-rise 1.05s cubic-bezier(.22,1,.36,1) .28s backwards}
+    .recap-hero h1 span{animation:recap-focus-rise 1.1s cubic-bezier(.22,1,.36,1) .5s backwards}
+    .recap-hero__copy{animation:recap-focus-rise 1.05s cubic-bezier(.22,1,.36,1) .7s backwards}
+    .recap-hero__actions{animation:recap-focus-rise .95s cubic-bezier(.22,1,.36,1) .92s backwards}
+    .recap-hero__stamp{animation:recap-focus-stamp 1.4s cubic-bezier(.22,1,.36,1) 1.08s backwards}
+    .recap-intro--pending .recap-eyebrow,.recap-intro--pending h2,.recap-intro--pending>p,.recap-intro--pending .recap-intro__photo{opacity:0;filter:blur(10px);transform:translateY(18px)}
+    .recap-intro--pending .recap-intro__photo{filter:blur(12px) saturate(.75);transform:translateY(22px) scale(1.05)}
+    .recap-intro--visible .recap-eyebrow{animation:recap-focus-rise .9s cubic-bezier(.22,1,.36,1) .04s backwards}
+    .recap-intro--visible h2{animation:recap-focus-rise 1s cubic-bezier(.22,1,.36,1) .18s backwards}
+    .recap-intro--visible>p{animation:recap-focus-rise 1s cubic-bezier(.22,1,.36,1) .34s backwards}
+    .recap-intro--visible .recap-intro__photo:nth-child(1){animation:recap-focus-photo 1.15s cubic-bezier(.22,1,.36,1) .46s backwards}
+    .recap-intro--visible .recap-intro__photo:nth-child(2){animation:recap-focus-photo 1.15s cubic-bezier(.22,1,.36,1) .64s backwards}
+    .recap-intro--visible .recap-intro__photo:nth-child(3){animation:recap-focus-photo 1.15s cubic-bezier(.22,1,.36,1) .82s backwards}
+    @keyframes recap-focus-soft{0%{opacity:0;filter:blur(10px)}100%{opacity:1;filter:blur(0)}}
+    @keyframes recap-focus-soft-photo{0%{opacity:0;filter:blur(12px) saturate(.78)}100%{opacity:1;filter:blur(0) saturate(1)}}
+    .recap-reveal-pending{opacity:0}
+    .recap-reveal-visible{animation:recap-focus-rise .9s cubic-bezier(.22,1,.36,1) var(--recap-delay,0ms) backwards}
+    .recap-moment.recap-reveal-visible{animation:none}
+    .recap-moment.recap-reveal-pending .recap-moment__dot,.recap-moment.recap-reveal-pending .recap-moment__photo,.recap-moment.recap-reveal-pending .recap-moment__body{opacity:0}
+    .recap-moment.recap-reveal-visible .recap-moment__dot{animation:recap-focus-soft .7s cubic-bezier(.22,1,.36,1) backwards}
+    .recap-moment.recap-reveal-visible .recap-moment__photo{animation:recap-focus-photo 1s cubic-bezier(.22,1,.36,1) .08s backwards}
+    .recap-moment.recap-reveal-visible .recap-moment__body{animation:recap-focus-rise .95s cubic-bezier(.22,1,.36,1) .2s backwards}
+    .recap-people__grid.recap-reveal-visible{animation:none}
+    .recap-people__grid.recap-reveal-pending>div,.recap-people__grid.recap-reveal-pending .recap-people__image{opacity:0}
+    .recap-people__grid.recap-reveal-visible>div{animation:recap-focus-rise 1s cubic-bezier(.22,1,.36,1) .05s backwards}
+    .recap-people__grid.recap-reveal-visible .recap-people__image{animation:recap-focus-soft-photo 1.15s cubic-bezier(.22,1,.36,1) .22s backwards}
+    .recap-gallery__card.recap-reveal-visible{animation:recap-focus-photo .9s cubic-bezier(.22,1,.36,1) var(--recap-delay,0ms) backwards}
+    .recap-thanks.recap-reveal-visible{animation:none}
+    .recap-thanks.recap-reveal-pending .recap-thanks__mark,.recap-thanks.recap-reveal-pending .recap-eyebrow,.recap-thanks.recap-reveal-pending h2,.recap-thanks.recap-reveal-pending>p,.recap-thanks.recap-reveal-pending .recap-thanks__links{opacity:0}
+    .recap-thanks.recap-reveal-visible .recap-thanks__mark{animation:recap-focus-stamp .9s cubic-bezier(.22,1,.36,1) backwards}
+    .recap-thanks.recap-reveal-visible .recap-eyebrow{animation:recap-focus-rise .85s cubic-bezier(.22,1,.36,1) .12s backwards}
+    .recap-thanks.recap-reveal-visible h2{animation:recap-focus-rise .95s cubic-bezier(.22,1,.36,1) .24s backwards}
+    .recap-thanks.recap-reveal-visible>p{animation:recap-focus-rise .9s cubic-bezier(.22,1,.36,1) .36s backwards}
+    .recap-thanks.recap-reveal-visible .recap-thanks__links{animation:recap-focus-rise .9s cubic-bezier(.22,1,.36,1) .48s backwards}
+    @media(prefers-reduced-motion:reduce){.recap-hero__image,.recap-kicker,.recap-kicker::before,.recap-hero h1,.recap-hero h1 span,.recap-hero__copy,.recap-hero__actions,.recap-hero__stamp,.recap-intro--visible .recap-eyebrow,.recap-intro--visible h2,.recap-intro--visible>p,.recap-intro--visible .recap-intro__photo,.recap-reveal-visible,.recap-moment.recap-reveal-visible .recap-moment__dot,.recap-moment.recap-reveal-visible .recap-moment__photo,.recap-moment.recap-reveal-visible .recap-moment__body,.recap-people__grid.recap-reveal-visible>div,.recap-people__grid.recap-reveal-visible .recap-people__image,.recap-thanks.recap-reveal-visible .recap-thanks__mark,.recap-thanks.recap-reveal-visible .recap-eyebrow,.recap-thanks.recap-reveal-visible h2,.recap-thanks.recap-reveal-visible>p,.recap-thanks.recap-reveal-visible .recap-thanks__links{animation:none}.recap-intro--pending .recap-eyebrow,.recap-intro--pending h2,.recap-intro--pending>p,.recap-intro--pending .recap-intro__photo,.recap-reveal-pending,.recap-moment.recap-reveal-pending .recap-moment__dot,.recap-moment.recap-reveal-pending .recap-moment__photo,.recap-moment.recap-reveal-pending .recap-moment__body,.recap-people__grid.recap-reveal-pending>div,.recap-people__grid.recap-reveal-pending .recap-people__image,.recap-thanks.recap-reveal-pending .recap-thanks__mark,.recap-thanks.recap-reveal-pending .recap-eyebrow,.recap-thanks.recap-reveal-pending h2,.recap-thanks.recap-reveal-pending>p,.recap-thanks.recap-reveal-pending .recap-thanks__links{opacity:1;filter:none;transform:none}}
   </style>
 </head>
 <body>
@@ -308,6 +351,48 @@
       dialog.addEventListener('close', () => {
         if (returnFocus && document.contains(returnFocus)) returnFocus.focus({ preventScroll: true });
       });
+    })();
+
+    (() => {
+      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduceMotion || typeof IntersectionObserver !== 'function') return;
+
+      const intro = document.querySelector('.recap-intro');
+      if (intro) {
+        intro.classList.add('recap-intro--pending');
+        const introObserver = new IntersectionObserver(entries => {
+          if (entries.some(entry => entry.isIntersecting)) {
+            intro.classList.remove('recap-intro--pending');
+            intro.classList.add('recap-intro--visible');
+            introObserver.disconnect();
+          }
+        }, { threshold: 0.12 });
+        introObserver.observe(intro);
+      }
+
+      const revealTargets = document.querySelectorAll(
+        '.recap-value, .recap-heading, .recap-moment, .recap-people__grid, .recap-gallery__heading, .recap-gallery__subheading, .recap-gallery__card, .recap-thanks'
+      );
+      if (!revealTargets.length) return;
+
+      revealTargets.forEach(el => el.classList.add('recap-reveal-pending'));
+      const scrollObserver = new IntersectionObserver(entries => {
+        let batchIndex = 0;
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          const delay = el.matches('.recap-value, .recap-gallery__card')
+            ? Math.min(batchIndex * 90, 270)
+            : 0;
+          if (delay) el.style.setProperty('--recap-delay', `${delay}ms`);
+          el.classList.remove('recap-reveal-pending');
+          el.classList.add('recap-reveal-visible');
+          scrollObserver.unobserve(el);
+          batchIndex += 1;
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -36px 0px' });
+
+      revealTargets.forEach(el => scrollObserver.observe(el));
     })();
   </script>
 </body>
